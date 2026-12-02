@@ -1,0 +1,15 @@
+{
+  "name": "doutor-ie-qa-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Suite Playwright (UI + API) do teste tecnico de QA Doutor-IE",
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:e2e": "playwright test --project=e2e",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}

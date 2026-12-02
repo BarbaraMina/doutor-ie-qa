@@ -1,0 +1,1403 @@
+﻿
+Running 104 tests using 1 worker
+
+node.exe : (node:20468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+No linha:1 caractere:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:20468) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [api] › api\auth.api.spec.ts:5:3 › API · Autenticação › login válido retorna 200 e contrato {token,name,email} (53ms)
+  ok   2 [api] › api\auth.api.spec.ts:13:3 › API · Autenticação › login sem campos retorna 401 (14ms)
+  ok   3 [api] › api\auth.api.spec.ts:19:3 › API · Autenticação › e-mail desconhecido retorna 401 (12ms)
+  x    4 [api] › api\auth.api.spec.ts:25:3 › API · Autenticação › [BUG-01] senha errada deve retornar 401 (35ms)
+(node:8784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x    5 [api] › api\auth.api.spec.ts:33:3 › API · Autenticação › [BUG-02] endpoint de dados deve exigir autenticação (sem token → 401) (70ms)
+(node:20680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   6 [api] › api\favorites.api.spec.ts:5:3 › API · Favoritos › lista vazia inicialmente e contrato {count,data} (56ms)
+  ok   7 [api] › api\favorites.api.spec.ts:11:3 › API · Favoritos › adicionar veículo válido retorna 201 e aparece na lista (19ms)
+  ok   8 [api] › api\favorites.api.spec.ts:20:3 › API · Favoritos › favoritos são isolados por X-Session-Id (16ms)
+  ok   9 [api] › api\favorites.api.spec.ts:26:3 › API · Favoritos › remover favorito existente reduz a contagem (26ms)
+  x   10 [api] › api\favorites.api.spec.ts:35:3 › API · Favoritos › [BUG-14] favoritar o mesmo veículo 2x não deve duplicar (44ms)
+(node:20928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   11 [api] › api\favorites.api.spec.ts:44:3 › API · Favoritos › [BUG-15] vehicleId inexistente deve ser rejeitado (4xx) (69ms)
+(node:21836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   12 [api] › api\favorites.api.spec.ts:50:3 › API · Favoritos › [BUG-15] body sem vehicleId deve ser rejeitado (4xx) (74ms)
+(node:5104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  13 [api] › api\revisions.api.spec.ts:33:3 › Revisões · fluxo básico › cria revisão concluída válida e ela aparece no histórico (60ms)
+  ok  14 [api] › api\revisions.api.spec.ts:40:3 › Revisões · fluxo básico › revisão em veículo inexistente retorna 404 (12ms)
+  ok  15 [api] › api\revisions.api.spec.ts:45:3 › Revisões · fluxo básico › concluir sem nenhum campo retorna 400 com 3 erros obrigatórios (13ms)
+  ok  16 [api] › api\revisions.api.spec.ts:54:5 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › aceita valor válido/limite: 0 (13ms)
+  ok  17 [api] › api\revisions.api.spec.ts:54:5 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › aceita valor válido/limite: 1 (18ms)
+  ok  18 [api] › api\revisions.api.spec.ts:54:5 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › aceita valor válido/limite: 999998 (12ms)
+  ok  19 [api] › api\revisions.api.spec.ts:54:5 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › aceita valor válido/limite: 999999 (20ms)
+  ok  20 [api] › api\revisions.api.spec.ts:54:5 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › aceita valor válido/limite: 50000.0 (11ms)
+  ok  21 [api] › api\revisions.api.spec.ts:59:5 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › rejeita não inteiro: 1.5 (12ms)
+  ok  22 [api] › api\revisions.api.spec.ts:59:5 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › rejeita não inteiro: abc (13ms)
+  ok  23 [api] › api\revisions.api.spec.ts:59:5 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › rejeita não inteiro: 0.1 (11ms)
+  ok  24 [api] › api\revisions.api.spec.ts:63:3 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › rejeita ausente ao concluir (22ms)
+  x   25 [api] › api\revisions.api.spec.ts:66:3 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › [BUG-06] rejeita abaixo do mínimo: -1 (32ms)
+(node:21376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   26 [api] › api\revisions.api.spec.ts:69:3 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › [BUG-06] rejeita acima do máximo: 1000000 (71ms)
+(node:12972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  27 [api] › api\revisions.api.spec.ts:75:3 › RN02 · Data (obrigatória, nunca no futuro) › aceita data passada (53ms)
+  ok  28 [api] › api\revisions.api.spec.ts:78:3 › RN02 · Data (obrigatória, nunca no futuro) › aceita data de hoje (limite) (13ms)
+  ok  29 [api] › api\revisions.api.spec.ts:81:3 › RN02 · Data (obrigatória, nunca no futuro) › rejeita ausente ao concluir (14ms)
+  ok  30 [api] › api\revisions.api.spec.ts:84:3 › RN02 · Data (obrigatória, nunca no futuro) › rejeita data malformada (19ms)
+  x   31 [api] › api\revisions.api.spec.ts:87:3 › RN02 · Data (obrigatória, nunca no futuro) › [BUG-07] rejeita amanhã (limite superior) (31ms)
+(node:15220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   32 [api] › api\revisions.api.spec.ts:90:3 › RN02 · Data (obrigatória, nunca no futuro) › [BUG-07] rejeita data muito distante: 9999-01-01 (71ms)
+(node:20516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  33 [api] › api\revisions.api.spec.ts:97:5 › RN03 · Tipo (preventiva | corretiva | inspecao) › aceita preventiva (53ms)
+  ok  34 [api] › api\revisions.api.spec.ts:97:5 › RN03 · Tipo (preventiva | corretiva | inspecao) › aceita corretiva (14ms)
+  ok  35 [api] › api\revisions.api.spec.ts:97:5 › RN03 · Tipo (preventiva | corretiva | inspecao) › aceita inspecao (12ms)
+  ok  36 [api] › api\revisions.api.spec.ts:102:5 › RN03 · Tipo (preventiva | corretiva | inspecao) › rejeita ao concluir: "xpto" (19ms)
+  ok  37 [api] › api\revisions.api.spec.ts:102:5 › RN03 · Tipo (preventiva | corretiva | inspecao) › rejeita ao concluir: "INSPECAO" (12ms)
+  ok  38 [api] › api\revisions.api.spec.ts:102:5 › RN03 · Tipo (preventiva | corretiva | inspecao) › rejeita ao concluir: "" (12ms)
+  ok  39 [api] › api\revisions.api.spec.ts:113:5 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › aceita quantidade válida/limite: 0.1 L (11ms)
+  ok  40 [api] › api\revisions.api.spec.ts:113:5 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › aceita quantidade válida/limite: 3.5 L (18ms)
+  ok  41 [api] › api\revisions.api.spec.ts:113:5 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › aceita quantidade válida/limite: 10 L (12ms)
+  ok  42 [api] › api\revisions.api.spec.ts:118:5 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › rejeita quantidade fora da faixa: 0 L (12ms)
+  ok  43 [api] › api\revisions.api.spec.ts:118:5 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › rejeita quantidade fora da faixa: -3 L (11ms)
+  ok  44 [api] › api\revisions.api.spec.ts:118:5 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › rejeita quantidade fora da faixa: 10.1 L (11ms)
+  ok  45 [api] › api\revisions.api.spec.ts:118:5 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › rejeita quantidade fora da faixa: 10.5 L (12ms)
+  ok  46 [api] › api\revisions.api.spec.ts:122:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › sem troca de óleo, tipo/quantidade não são exigidos (10ms)
+  x   47 [api] › api\revisions.api.spec.ts:125:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true sem tipo nem quantidade deve ser rejeitado (29ms)
+(node:22136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   48 [api] › api\revisions.api.spec.ts:128:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true com quantidade mas sem tipo deve ser rejeitado (72ms)
+(node:6320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   49 [api] › api\revisions.api.spec.ts:131:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true com tipo mas sem quantidade deve ser rejeitado (76ms)
+(node:1436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  50 [api] › api\revisions.api.spec.ts:137:3 › RN05 · Observações (opcional, máx. 300, sem truncamento silencioso) › aceita vazio (52ms)
+  ok  51 [api] › api\revisions.api.spec.ts:140:3 › RN05 · Observações (opcional, máx. 300, sem truncamento silencioso) › aceita exatamente 300 caracteres e preserva o texto (14ms)
+  x   52 [api] › api\revisions.api.spec.ts:145:3 › RN05 · Observações (opcional, máx. 300, sem truncamento silencioso) › [BUG-09] 301 caracteres deve gerar validação (400), não truncar (32ms)
+(node:5048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  53 [api] › api\revisions.api.spec.ts:153:3 › RN06 · Estados e histórico › rascunho totalmente vazio é aceito (53ms)
+  ok  54 [api] › api\revisions.api.spec.ts:158:3 › RN06 · Estados e histórico › rascunho incompleto é aceito (pode estar incompleto) (14ms)
+  ok  55 [api] › api\revisions.api.spec.ts:162:3 › RN06 · Estados e histórico › rascunho pode ser editado (PUT 200) (19ms)
+  ok  56 [api] › api\revisions.api.spec.ts:169:3 › RN06 · Estados e histórico › rascunho pode ser concluído quando cumpre RN01–RN05 (18ms)
+  ok  57 [api] › api\revisions.api.spec.ts:176:3 › RN06 · Estados e histórico › rascunho NÃO pode ser concluído se incompleto (PUT → 400) (23ms)
+  ok  58 [api] › api\revisions.api.spec.ts:182:3 › RN06 · Estados e histórico › PUT em revisão inexistente retorna 404 (11ms)
+  ok  59 [api] › api\revisions.api.spec.ts:187:3 › RN06 · Estados e histórico › histórico exibe as mais recentes primeiro (34ms)
+  ok  60 [api] › api\revisions.api.spec.ts:194:3 › RN06 · Estados e histórico › histórico é isolado por X-Session-Id (15ms)
+  x   61 [api] › api\revisions.api.spec.ts:200:3 › RN06 · Estados e histórico › [BUG-04] revisão concluída não pode ser editada (PUT → 4xx) (43ms)
+(node:11488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   62 [api] › api\revisions.api.spec.ts:209:3 › RN06 · Estados e histórico › [BUG-05] revisão concluída não pode voltar para rascunho (88ms)
+(node:20732) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  63 [api] › api\vehicles.api.spec.ts:4:3 › API · Veículos › GET /api/vehicles retorna contrato {total,data} com 8 veículos (54ms)
+  ok  64 [api] › api\vehicles.api.spec.ts:15:3 › API · Veículos › GET /api/vehicles/:id retorna detalhe com specs e electrical (14ms)
+  ok  65 [api] › api\vehicles.api.spec.ts:23:3 › API · Veículos › specs de veículo inexistente retorna 404 (11ms)
+  x   66 [api] › api\vehicles.api.spec.ts:28:3 › API · Veículos › [BUG-20] detalhe de veículo inexistente deve retornar 404 (não 200 com {}) (33ms)
+(node:4268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  67 [api] › api\vehicles.api.spec.ts:33:3 › API · Veículos › page inexistente retorna lista vazia (52ms)
+  x   68 [api] › api\vehicles.api.spec.ts:39:3 › API · Veículos › [BUG-10] paginação: page=1&limit=3 deve retornar ids 1,2,3 (32ms)
+(node:6940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   69 [api] › api\vehicles.api.spec.ts:44:3 › API · Veículos › [BUG-10] paginação: page=2&limit=3 deve retornar ids 4,5,6 (71ms)
+(node:3604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   70 [api] › api\vehicles.api.spec.ts:50:3 › API · Veículos › [BUG-17] torque da vela do Onix deve ser plausível (~25 Nm, doc da API) (69ms)
+(node:22112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   71 [api] › api\vehicles.api.spec.ts:57:3 › API · Veículos › [BUG-18] rota /api inexistente deve retornar 404 (68ms)
+(node:5828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   72 [api] › api\vehicles.api.spec.ts:62:3 › API · Veículos › [BUG-19] GET /api/login (método incorreto) não deve retornar 200 (68ms)
+(node:4076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  73 [e2e] › e2e\auth.spec.ts:5:3 › E2E · Login › tela de login exibe credenciais de teste e formulário (566ms)
+  ok  74 [e2e] › e2e\auth.spec.ts:12:3 › E2E · Login › login válido abre o catálogo com o nome do usuário (573ms)
+  ok  75 [e2e] › e2e\auth.spec.ts:18:3 › E2E · Login › [negativo] campos vazios exibem erro e permanecem no login (562ms)
+  ok  76 [e2e] › e2e\auth.spec.ts:24:3 › E2E · Login › [negativo] e-mail inexistente exibe erro (572ms)
+  x   77 [e2e] › e2e\auth.spec.ts:31:3 › E2E · Login › [BUG-01][negativo] senha errada deve exibir erro e não entrar (5.6s)
+(node:20212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  78 [e2e] › e2e\auth.spec.ts:37:3 › E2E · Login › logout retorna à tela de login (778ms)
+  ok  79 [e2e] › e2e\catalog-favorites.spec.ts:5:3 › E2E · Fluxo feliz › login → abrir manual → favoritar → ver em Favoritos (865ms)
+  ok  80 [e2e] › e2e\catalog-favorites.spec.ts:28:3 › E2E · Catálogo (busca e ordenação) › busca por termo existente filtra o catálogo (552ms)
+  ok  81 [e2e] › e2e\catalog-favorites.spec.ts:34:3 › E2E · Catálogo (busca e ordenação) › [negativo] busca sem resultado esvazia o grid (550ms)
+  x   82 [e2e] › e2e\catalog-favorites.spec.ts:40:3 › E2E · Catálogo (busca e ordenação) › [BUG-16][negativo] busca sem resultado deve exibir "Nenhum veículo encontrado" (5.6s)
+(node:17724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   83 [e2e] › e2e\catalog-favorites.spec.ts:46:3 › E2E · Catálogo (busca e ordenação) › [BUG-11] busca deve ignorar maiúsculas/minúsculas ("onix" acha "Onix") (5.8s)
+(node:8652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   84 [e2e] › e2e\catalog-favorites.spec.ts:52:3 › E2E · Catálogo (busca e ordenação) › [BUG-12] "Ano ↑" deve ordenar do mais antigo ao mais novo (820ms)
+(node:22068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  85 [e2e] › e2e\catalog-favorites.spec.ts:62:3 › E2E · Catálogo (busca e ordenação) › "Ano ↓" ordena do mais novo ao mais antigo (681ms)
+  x   86 [e2e] › e2e\catalog-favorites.spec.ts:74:3 › E2E · Favoritos (contador) › [BUG-13] contador deve decrementar ao desfavoritar pelo catálogo (5.9s)
+(node:21332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   87 [e2e] › e2e\catalog-favorites.spec.ts:85:3 › E2E · Favoritos (contador) › [BUG-13] contador deve decrementar ao remover pela tela de Favoritos (5.9s)
+(node:13904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   88 [e2e] › e2e\catalog-favorites.spec.ts:97:3 › E2E · Detalhe do manual (dados técnicos) › [BUG-03] capacidade do tanque do Onix deve exibir 44 L (5.8s)
+(node:20836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   89 [e2e] › e2e\catalog-favorites.spec.ts:104:3 › E2E · Detalhe do manual (dados técnicos) › [BUG-17] torque da vela do Onix deve ser plausível (≈25 Nm) (869ms)
+(node:14912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  90 [e2e] › e2e\revisions.spec.ts:11:3 › E2E · Revisões (RN01–RN06 pela UI) › estado inicial: modo "Nova revisão" e histórico vazio (795ms)
+  ok  91 [e2e] › e2e\revisions.spec.ts:17:3 › E2E · Revisões (RN01–RN06 pela UI) › marcar troca de óleo exibe os campos de óleo (772ms)
+  ok  92 [e2e] › e2e\revisions.spec.ts:22:3 › E2E · Revisões (RN01–RN06 pela UI) › fluxo feliz: concluir revisão válida aparece no histórico como Concluída (993ms)
+  ok  93 [e2e] › e2e\revisions.spec.ts:35:3 › E2E · Revisões (RN01–RN06 pela UI) › rascunho incompleto é salvo e aparece como Rascunho (942ms)
+  ok  94 [e2e] › e2e\revisions.spec.ts:41:3 › E2E · Revisões (RN01–RN06 pela UI) › [negativo] concluir com formulário vazio exibe erros de obrigatoriedade (767ms)
+  ok  95 [e2e] › e2e\revisions.spec.ts:51:3 › E2E · Revisões (RN01–RN06 pela UI) › [negativo][RN01] quilometragem decimal é rejeitada (790ms)
+  ok  96 [e2e] › e2e\revisions.spec.ts:57:3 › E2E · Revisões (RN01–RN06 pela UI) › [negativo][RN04] quantidade de óleo 10.5 L é rejeitada (908ms)
+  ok  97 [e2e] › e2e\revisions.spec.ts:63:3 › E2E · Revisões (RN01–RN06 pela UI) › [RN06] histórico mostra a revisão mais recente primeiro (1.9s)
+  ok  98 [e2e] › e2e\revisions.spec.ts:75:3 › E2E · Revisões (RN01–RN06 pela UI) › [RN06] rascunho pode ser editado pela UI (1.4s)
+  x   99 [e2e] › e2e\revisions.spec.ts:86:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-07][RN02] data futura deve ser rejeitada (5.8s)
+(node:17460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  100 [e2e] › e2e\revisions.spec.ts:94:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-06][RN01] quilometragem negativa deve ser rejeitada (6.0s)
+(node:19552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  101 [e2e] › e2e\revisions.spec.ts:102:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-08][RN04] troca de óleo sem tipo/quantidade deve ser rejeitada (6.0s)
+(node:4316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  102 [e2e] › e2e\revisions.spec.ts:111:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-09][RN05] observações com 301 caracteres devem gerar erro, sem truncar (6.0s)
+(node:21708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  103 [e2e] › e2e\revisions.spec.ts:118:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-04][RN06] revisão concluída não pode ser editada pela UI (6.2s)
+(node:22048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  104 [e2e] › e2e\revisions.spec.ts:131:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-05][RN06] revisão concluída não pode voltar para rascunho pela UI (6.3s)
+
+
+  1) [api] › api\auth.api.spec.ts:25:3 › API · Autenticação › [BUG-01] senha errada deve retornar 401 
+
+    Error: Esperado 401; a API autentica com qualquer senha
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+      27 |       data: { email: VALID_CREDENTIALS.email, password: 'senha-errada' },
+      28 |     });
+    > 29 |     expect(res.status(), 'Esperado 401; a API autentica com qualquer senha').toBe(401);
+         |                                                                              ^
+      30 |   });
+      31 |
+      32 |   // BUG-02
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\auth.api.spec.ts:29:78
+
+    Error Context: ..\evidencias\test-results\api-auth.api-API-·-Autenti-8bdef-ha-errada-deve-retornar-401-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-auth.api-API-·-Autenti-8bdef-ha-errada-deve-retornar-401-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-auth.api-API-·-Autenti-8bdef-ha-errada-deve-retornar-401-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [api] › api\auth.api.spec.ts:33:3 › API · Autenticação › [BUG-02] endpoint de dados deve exigir autenticação (sem token → 401) 
+
+    Error: Esperado 401 sem Authorization; a API é aberta
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 401
+    Received: 200
+
+      33 |   test('[BUG-02] endpoint de dados deve exigir autenticação (sem token → 401)', async ({ request }) => {
+      34 |     const res = await request.get('/api/favorites', { headers: sessionHeaders(newSid()) });
+    > 35 |     expect(res.status(), 'Esperado 401 sem Authorization; a API é aberta').toBe(401);
+         |                                                                            ^
+      36 |   });
+      37 | });
+      38 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\auth.api.spec.ts:35:76
+
+    Error Context: ..\evidencias\test-results\api-auth.api-API-·-Autenti-7e864-tenticação-sem-token-→-401--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-auth.api-API-·-Autenti-7e864-tenticação-sem-token-→-401--api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-auth.api-API-·-Autenti-7e864-tenticação-sem-token-→-401--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [api] › api\favorites.api.spec.ts:35:3 › API · Favoritos › [BUG-14] favoritar o mesmo veículo 2x não deve duplicar 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+        1,
+    +   1,
+      ]
+
+      38 |     await request.post('/api/favorites', { headers: h, data: { vehicleId: 1 } });
+      39 |     const list = await (await request.get('/api/favorites', { headers: h })).json();
+    > 40 |     expect(list.data.map((v: any) => v.id)).toEqual([1]);
+         |                                             ^
+      41 |   });
+      42 |
+      43 |   // BUG-15
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\favorites.api.spec.ts:40:45
+
+    Error Context: ..\evidencias\test-results\api-favorites.api-API-·-Fa-9995f-eículo-2x-não-deve-duplicar-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-favorites.api-API-·-Fa-9995f-eículo-2x-não-deve-duplicar-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-favorites.api-API-·-Fa-9995f-eículo-2x-não-deve-duplicar-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [api] › api\favorites.api.spec.ts:44:3 › API · Favoritos › [BUG-15] vehicleId inexistente deve ser rejeitado (4xx) 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      44 |   test('[BUG-15] vehicleId inexistente deve ser rejeitado (4xx)', async ({ request }) => {
+      45 |     const res = await request.post('/api/favorites', { headers: sessionHeaders(newSid()), data: { vehicleId: 999 } });
+    > 46 |     expect(res.status()).toBeGreaterThanOrEqual(400);
+         |                          ^
+      47 |     expect(res.status()).toBeLessThan(500);
+      48 |   });
+      49 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\favorites.api.spec.ts:46:26
+
+    Error Context: ..\evidencias\test-results\api-favorites.api-API-·-Fa-48f97-nte-deve-ser-rejeitado-4xx--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-favorites.api-API-·-Fa-48f97-nte-deve-ser-rejeitado-4xx--api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-favorites.api-API-·-Fa-48f97-nte-deve-ser-rejeitado-4xx--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [api] › api\favorites.api.spec.ts:50:3 › API · Favoritos › [BUG-15] body sem vehicleId deve ser rejeitado (4xx) 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    201
+
+      50 |   test('[BUG-15] body sem vehicleId deve ser rejeitado (4xx)', async ({ request }) => {
+      51 |     const res = await request.post('/api/favorites', { headers: sessionHeaders(newSid()), data: {} });
+    > 52 |     expect(res.status()).toBeGreaterThanOrEqual(400);
+         |                          ^
+      53 |     expect(res.status()).toBeLessThan(500);
+      54 |   });
+      55 | });
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\favorites.api.spec.ts:52:26
+
+    Error Context: ..\evidencias\test-results\api-favorites.api-API-·-Fa-bfaf8-eId-deve-ser-rejeitado-4xx--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-favorites.api-API-·-Fa-bfaf8-eId-deve-ser-rejeitado-4xx--api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-favorites.api-API-·-Fa-bfaf8-eId-deve-ser-rejeitado-4xx--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [api] › api\revisions.api.spec.ts:66:3 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › [BUG-06] rejeita abaixo do mínimo: -1 
+
+    Error: deveria rejeitar: {"id":247,"vehicleId":1,"mileage":-1,"date":"2026-11-22","type":"preventiva","oilChanged":false,"oilType":"","oilQuantity":null,"notes":"","status":"completed","createdAt":"2026-12-02T13:25:02.467Z","updatedAt":"2026-12-02T13:25:02.467Z"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      26 | const expectRejected = async (request: APIRequestContext, data: object) => {
+      27 |   const res = await create(request, data);
+    > 28 |   expect(res.status(), `deveria rejeitar: ${await res.text()}`).toBe(400);
+         |                                                                 ^
+      29 |   expect((await res.json()).errors?.length).toBeGreaterThan(0);
+      30 | };
+      31 |
+        at expectRejected (D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:28:65)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:67:5
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN01-·-Q-5592c-rejeita-abaixo-do-mínimo--1-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN01-·-Q-5592c-rejeita-abaixo-do-mínimo--1-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN01-·-Q-5592c-rejeita-abaixo-do-mínimo--1-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [api] › api\revisions.api.spec.ts:69:3 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › [BUG-06] rejeita acima do máximo: 1000000 
+
+    Error: deveria rejeitar: {"id":248,"vehicleId":1,"mileage":1000000,"date":"2026-11-22","type":"preventiva","oilChanged":false,"oilType":"","oilQuantity":null,"notes":"","status":"completed","createdAt":"2026-12-02T13:25:03.072Z","updatedAt":"2026-12-02T13:25:03.072Z"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      26 | const expectRejected = async (request: APIRequestContext, data: object) => {
+      27 |   const res = await create(request, data);
+    > 28 |   expect(res.status(), `deveria rejeitar: ${await res.text()}`).toBe(400);
+         |                                                                 ^
+      29 |   expect((await res.json()).errors?.length).toBeGreaterThan(0);
+      30 | };
+      31 |
+        at expectRejected (D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:28:65)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:70:5
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN01-·-Q-a133f-ita-acima-do-máximo-1000000-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN01-·-Q-a133f-ita-acima-do-máximo-1000000-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN01-·-Q-a133f-ita-acima-do-máximo-1000000-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [api] › api\revisions.api.spec.ts:87:3 › RN02 · Data (obrigatória, nunca no futuro) › [BUG-07] rejeita amanhã (limite superior) 
+
+    Error: deveria rejeitar: {"id":251,"vehicleId":1,"mileage":50000,"date":"2026-12-03","type":"preventiva","oilChanged":false,"oilType":"","oilQuantity":null,"notes":"","status":"completed","createdAt":"2026-12-02T13:25:03.795Z","updatedAt":"2026-12-02T13:25:03.795Z"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      26 | const expectRejected = async (request: APIRequestContext, data: object) => {
+      27 |   const res = await create(request, data);
+    > 28 |   expect(res.status(), `deveria rejeitar: ${await res.text()}`).toBe(400);
+         |                                                                 ^
+      29 |   expect((await res.json()).errors?.length).toBeGreaterThan(0);
+      30 | };
+      31 |
+        at expectRejected (D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:28:65)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:88:5
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN02-·-D-c4683-ita-amanhã-limite-superior--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN02-·-D-c4683-ita-amanhã-limite-superior--api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN02-·-D-c4683-ita-amanhã-limite-superior--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [api] › api\revisions.api.spec.ts:90:3 › RN02 · Data (obrigatória, nunca no futuro) › [BUG-07] rejeita data muito distante: 9999-01-01 
+
+    Error: deveria rejeitar: {"id":252,"vehicleId":1,"mileage":50000,"date":"9999-01-01","type":"preventiva","oilChanged":false,"oilType":"","oilQuantity":null,"notes":"","status":"completed","createdAt":"2026-12-02T13:25:04.397Z","updatedAt":"2026-12-02T13:25:04.397Z"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      26 | const expectRejected = async (request: APIRequestContext, data: object) => {
+      27 |   const res = await create(request, data);
+    > 28 |   expect(res.status(), `deveria rejeitar: ${await res.text()}`).toBe(400);
+         |                                                                 ^
+      29 |   expect((await res.json()).errors?.length).toBeGreaterThan(0);
+      30 | };
+      31 |
+        at expectRejected (D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:28:65)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:91:5
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN02-·-D-659b0-a-muito-distante-9999-01-01-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN02-·-D-659b0-a-muito-distante-9999-01-01-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN02-·-D-659b0-a-muito-distante-9999-01-01-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [api] › api\revisions.api.spec.ts:125:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true sem tipo nem quantidade deve ser rejeitado 
+
+    Error: deveria rejeitar: {"id":260,"vehicleId":1,"mileage":50000,"date":"2026-11-22","type":"preventiva","oilChanged":true,"oilType":"","oilQuantity":null,"notes":"","status":"completed","createdAt":"2026-12-02T13:25:05.365Z","updatedAt":"2026-12-02T13:25:05.365Z"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      26 | const expectRejected = async (request: APIRequestContext, data: object) => {
+      27 |   const res = await create(request, data);
+    > 28 |   expect(res.status(), `deveria rejeitar: ${await res.text()}`).toBe(400);
+         |                                                                 ^
+      29 |   expect((await res.json()).errors?.length).toBeGreaterThan(0);
+      30 | };
+      31 |
+        at expectRejected (D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:28:65)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:126:5
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN04-·-T-6cb07-antidade-deve-ser-rejeitado-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN04-·-T-6cb07-antidade-deve-ser-rejeitado-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN04-·-T-6cb07-antidade-deve-ser-rejeitado-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [api] › api\revisions.api.spec.ts:128:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true com quantidade mas sem tipo deve ser rejeitado 
+
+    Error: deveria rejeitar: {"id":261,"vehicleId":1,"mileage":50000,"date":"2026-11-22","type":"preventiva","oilChanged":true,"oilType":"","oilQuantity":3,"notes":"","status":"completed","createdAt":"2026-12-02T13:25:05.984Z","updatedAt":"2026-12-02T13:25:05.984Z"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      26 | const expectRejected = async (request: APIRequestContext, data: object) => {
+      27 |   const res = await create(request, data);
+    > 28 |   expect(res.status(), `deveria rejeitar: ${await res.text()}`).toBe(400);
+         |                                                                 ^
+      29 |   expect((await res.json()).errors?.length).toBeGreaterThan(0);
+      30 | };
+      31 |
+        at expectRejected (D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:28:65)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:129:5
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN04-·-T-70388-sem-tipo-deve-ser-rejeitado-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN04-·-T-70388-sem-tipo-deve-ser-rejeitado-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN04-·-T-70388-sem-tipo-deve-ser-rejeitado-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [api] › api\revisions.api.spec.ts:131:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true com tipo mas sem quantidade deve ser rejeitado 
+
+    Error: deveria rejeitar: {"id":262,"vehicleId":1,"mileage":50000,"date":"2026-11-22","type":"preventiva","oilChanged":true,"oilType":"5W-30","oilQuantity":null,"notes":"","status":"completed","createdAt":"2026-12-02T13:25:06.606Z","updatedAt":"2026-12-02T13:25:06.606Z"}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      26 | const expectRejected = async (request: APIRequestContext, data: object) => {
+      27 |   const res = await create(request, data);
+    > 28 |   expect(res.status(), `deveria rejeitar: ${await res.text()}`).toBe(400);
+         |                                                                 ^
+      29 |   expect((await res.json()).errors?.length).toBeGreaterThan(0);
+      30 | };
+      31 |
+        at expectRejected (D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:28:65)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:132:5
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN04-·-T-99df4-antidade-deve-ser-rejeitado-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN04-·-T-99df4-antidade-deve-ser-rejeitado-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN04-·-T-99df4-antidade-deve-ser-rejeitado-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [api] › api\revisions.api.spec.ts:145:3 › RN05 · Observações (opcional, máx. 300, sem truncamento silencioso) › [BUG-09] 301 caracteres deve gerar validação (400), não truncar 
+
+    Error: status 201; notes salvo com 300 chars
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 400
+    Received: 201
+
+      146 |     const res = await create(request, validRevision({ notes: 'x'.repeat(301) }));
+      147 |     const body = await res.json();
+    > 148 |     expect(res.status(), `status ${res.status()}; notes salvo com ${body.notes?.length} chars`).toBe(400);
+          |                                                                                                 ^
+      149 |   });
+      150 | });
+      151 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:148:97
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN05-·-O-434a9-r-validação-400-não-truncar-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN05-·-O-434a9-r-validação-400-não-truncar-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN05-·-O-434a9-r-validação-400-não-truncar-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [api] › api\revisions.api.spec.ts:200:3 › RN06 · Estados e histórico › [BUG-04] revisão concluída não pode ser editada (PUT → 4xx) 
+
+    Error: PUT retornou 200 e quilometragem ficou 222
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      203 |     const after = await (await request.get(`/api/vehicles/${VEHICLE}/revisions`, { headers: h })).json();
+      204 |     const stored = after.data.find((r: any) => r.id === done.id);
+    > 205 |     expect(res.status(), `PUT retornou ${res.status()} e quilometragem ficou ${stored.mileage}`).toBeGreaterThanOrEqual(400);
+          |                                                                                                  ^
+      206 |     expect(stored.mileage).toBe(111);
+      207 |   });
+      208 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:205:98
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN06-·-E-78ee3-pode-ser-editada-PUT-→-4xx--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN06-·-E-78ee3-pode-ser-editada-PUT-→-4xx--api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN06-·-E-78ee3-pode-ser-editada-PUT-→-4xx--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [api] › api\revisions.api.spec.ts:209:3 › RN06 · Estados e histórico › [BUG-05] revisão concluída não pode voltar para rascunho 
+
+    Error: PUT retornou 200 e status ficou "draft"
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 400
+    Received:    200
+
+      212 |     const after = await (await request.get(`/api/vehicles/${VEHICLE}/revisions`, { headers: h })).json();
+      213 |     const stored = after.data.find((r: any) => r.id === done.id);
+    > 214 |     expect(res.status(), `PUT retornou ${res.status()} e status ficou "${stored.status}"`).toBeGreaterThanOrEqual(400);
+          |                                                                                            ^
+      215 |     expect(stored.status).toBe('completed');
+      216 |   });
+      217 | });
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\revisions.api.spec.ts:214:92
+
+    Error Context: ..\evidencias\test-results\api-revisions.api-RN06-·-E-d23b8-o-pode-voltar-para-rascunho-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-revisions.api-RN06-·-E-d23b8-o-pode-voltar-para-rascunho-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-revisions.api-RN06-·-E-d23b8-o-pode-voltar-para-rascunho-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [api] › api\vehicles.api.spec.ts:28:3 › API · Veículos › [BUG-20] detalhe de veículo inexistente deve retornar 404 (não 200 com {}) 
+
+    Error: retornou 200 com corpo {}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 200
+
+      28 |   test('[BUG-20] detalhe de veículo inexistente deve retornar 404 (não 200 com {})', async ({ request }) => {
+      29 |     const res = await request.get('/api/vehicles/999');
+    > 30 |     expect(res.status(), `retornou ${res.status()} com corpo ${await res.text()}`).toBe(404);
+         |                                                                                    ^
+      31 |   });
+      32 |
+      33 |   test('page inexistente retorna lista vazia', async ({ request }) => {
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\vehicles.api.spec.ts:30:84
+
+    Error Context: ..\evidencias\test-results\api-vehicles.api-API-·-Veí-f10f9-e-retornar-404-não-200-com--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-vehicles.api-API-·-Veí-f10f9-e-retornar-404-não-200-com--api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-vehicles.api-API-·-Veí-f10f9-e-retornar-404-não-200-com--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [api] › api\vehicles.api.spec.ts:39:3 › API · Veículos › [BUG-10] paginação: page=1&limit=3 deve retornar ids 1,2,3 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Array [
+    -   1,
+    -   2,
+    -   3,
+    +   4,
+    +   5,
+    +   6,
+      ]
+
+      39 |   test('[BUG-10] paginação: page=1&limit=3 deve retornar ids 1,2,3', async ({ request }) => {
+      40 |     const body = await (await request.get('/api/vehicles?page=1&limit=3')).json();
+    > 41 |     expect(body.data.map((v: any) => v.id)).toEqual([1, 2, 3]);
+         |                                             ^
+      42 |   });
+      43 |
+      44 |   test('[BUG-10] paginação: page=2&limit=3 deve retornar ids 4,5,6', async ({ request }) => {
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\vehicles.api.spec.ts:41:45
+
+    Error Context: ..\evidencias\test-results\api-vehicles.api-API-·-Veí-c8813-t-3-deve-retornar-ids-1-2-3-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-vehicles.api-API-·-Veí-c8813-t-3-deve-retornar-ids-1-2-3-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-vehicles.api-API-·-Veí-c8813-t-3-deve-retornar-ids-1-2-3-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [api] › api\vehicles.api.spec.ts:44:3 › API · Veículos › [BUG-10] paginação: page=2&limit=3 deve retornar ids 4,5,6 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 2
+
+      Array [
+    -   4,
+    -   5,
+    -   6,
+    +   7,
+    +   8,
+      ]
+
+      44 |   test('[BUG-10] paginação: page=2&limit=3 deve retornar ids 4,5,6', async ({ request }) => {
+      45 |     const body = await (await request.get('/api/vehicles?page=2&limit=3')).json();
+    > 46 |     expect(body.data.map((v: any) => v.id)).toEqual([4, 5, 6]);
+         |                                             ^
+      47 |   });
+      48 |
+      49 |   // BUG-17
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\vehicles.api.spec.ts:46:45
+
+    Error Context: ..\evidencias\test-results\api-vehicles.api-API-·-Veí-73062-t-3-deve-retornar-ids-4-5-6-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-vehicles.api-API-·-Veí-73062-t-3-deve-retornar-ids-4-5-6-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-vehicles.api-API-·-Veí-73062-t-3-deve-retornar-ids-4-5-6-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [api] › api\vehicles.api.spec.ts:50:3 › API · Veículos › [BUG-17] torque da vela do Onix deve ser plausível (~25 Nm, doc da API) 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 40
+    Received:    200
+
+      51 |     const specs = await (await request.get('/api/vehicles/1/specs')).json();
+      52 |     expect(specs.sparkPlugTorqueNm).toBeGreaterThanOrEqual(15);
+    > 53 |     expect(specs.sparkPlugTorqueNm).toBeLessThanOrEqual(40);
+         |                                     ^
+      54 |   });
+      55 |
+      56 |   // BUG-18
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\vehicles.api.spec.ts:53:37
+
+    Error Context: ..\evidencias\test-results\api-vehicles.api-API-·-Veí-a8e65-plausível-25-Nm-doc-da-API--api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-vehicles.api-API-·-Veí-a8e65-plausível-25-Nm-doc-da-API--api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-vehicles.api-API-·-Veí-a8e65-plausível-25-Nm-doc-da-API--api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [api] › api\vehicles.api.spec.ts:57:3 › API · Veículos › [BUG-18] rota /api inexistente deve retornar 404 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 404
+    Received: 200
+
+      56 |   // BUG-18
+      57 |   test('[BUG-18] rota /api inexistente deve retornar 404', async ({ request }) => {
+    > 58 |     expect((await request.get('/api/rota-que-nao-existe')).status()).toBe(404);
+         |                                                                      ^
+      59 |   });
+      60 |
+      61 |   // BUG-19
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\vehicles.api.spec.ts:58:70
+
+    Error Context: ..\evidencias\test-results\api-vehicles.api-API-·-Veí-b782f-existente-deve-retornar-404-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-vehicles.api-API-·-Veí-b782f-existente-deve-retornar-404-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-vehicles.api-API-·-Veí-b782f-existente-deve-retornar-404-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [api] › api\vehicles.api.spec.ts:62:3 › API · Veículos › [BUG-19] GET /api/login (método incorreto) não deve retornar 200 
+
+    Error: expect(received).not.toBe(expected) // Object.is equality
+
+    Expected: not 200
+
+      61 |   // BUG-19
+      62 |   test('[BUG-19] GET /api/login (método incorreto) não deve retornar 200', async ({ request }) => {
+    > 63 |     expect((await request.get('/api/login')).status()).not.toBe(200);
+         |                                                            ^
+      64 |   });
+      65 | });
+      66 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\api\vehicles.api.spec.ts:63:60
+
+    Error Context: ..\evidencias\test-results\api-vehicles.api-API-·-Veí-ecfae-rreto-não-deve-retornar-200-api\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\api-vehicles.api-API-·-Veí-ecfae-rreto-não-deve-retornar-200-api\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\api-vehicles.api-API-·-Veí-ecfae-rreto-não-deve-retornar-200-api\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [e2e] › e2e\auth.spec.ts:31:3 › E2E · Login › [BUG-01][negativo] senha errada deve exibir erro e não entrar 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('login-error')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('login-error') with timeout 5000ms
+      - waiting for getByTestId('login-error')
+        14 × locator resolved to <p hidden="" id="login-error" class="login-error" data-testid="login-error"></p>
+           - unexpected value "hidden"
+
+
+      31 |   test('[BUG-01][negativo] senha errada deve exibir erro e não entrar', async ({ page }) => {
+      32 |     await login(page, 'qa@doutor-ie.com', 'senha-errada');
+    > 33 |     await expect(page.getByTestId('login-error')).toBeVisible();
+         |                                                   ^
+      34 |     await expect(page.getByTestId('app')).toBeHidden();
+      35 |   });
+      36 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\auth.spec.ts:33:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-auth-E2E-·-Login-BUG-0-73f69-ve-exibir-erro-e-não-entrar-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-auth-E2E-·-Login-BUG-0-73f69-ve-exibir-erro-e-não-entrar-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-auth-E2E-·-Login-BUG-0-73f69-ve-exibir-erro-e-não-entrar-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-auth-E2E-·-Login-BUG-0-73f69-ve-exibir-erro-e-não-entrar-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [e2e] › e2e\catalog-favorites.spec.ts:40:3 › E2E · Catálogo (busca e ordenação) › [BUG-16][negativo] busca sem resultado deve exibir "Nenhum veículo encontrado" 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('empty-state')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('empty-state') with timeout 5000ms
+      - waiting for getByTestId('empty-state')
+        14 × locator resolved to <p hidden="" id="empty-state" class="empty-state" data-testid="empty-state">↵            Nenhum veículo encontrado.↵          </p>
+           - unexpected value "hidden"
+
+
+      40 |   test('[BUG-16][negativo] busca sem resultado deve exibir "Nenhum veículo encontrado"', async ({ page }) => {
+      41 |     await page.getByTestId('search-input').fill('zzzzz');
+    > 42 |     await expect(page.getByTestId('empty-state')).toBeVisible();
+         |                                                   ^
+      43 |   });
+      44 |
+      45 |   // BUG-11
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\catalog-favorites.spec.ts:42:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--42ec7--Nenhum-veículo-encontrado--e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-catalog-favorites-E2E--42ec7--Nenhum-veículo-encontrado--e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--42ec7--Nenhum-veículo-encontrado--e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-catalog-favorites-E2E--42ec7--Nenhum-veículo-encontrado--e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [e2e] › e2e\catalog-favorites.spec.ts:46:3 › E2E · Catálogo (busca e ordenação) › [BUG-11] busca deve ignorar maiúsculas/minúsculas ("onix" acha "Onix") 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('vehicle-card')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('vehicle-card') with timeout 5000ms
+      - waiting for getByTestId('vehicle-card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      46 |   test('[BUG-11] busca deve ignorar maiúsculas/minúsculas ("onix" acha "Onix")', async ({ page }) => {
+      47 |     await page.getByTestId('search-input').fill('onix');
+    > 48 |     await expect(page.getByTestId('vehicle-card')).toHaveCount(1);
+         |                                                    ^
+      49 |   });
+      50 |
+      51 |   // BUG-12
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\catalog-favorites.spec.ts:48:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--eab17--minúsculas-onix-acha-Onix--e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-catalog-favorites-E2E--eab17--minúsculas-onix-acha-Onix--e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--eab17--minúsculas-onix-acha-Onix--e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-catalog-favorites-E2E--eab17--minúsculas-onix-acha-Onix--e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [e2e] › e2e\catalog-favorites.spec.ts:52:3 › E2E · Catálogo (busca e ordenação) › [BUG-12] "Ano ↑" deve ordenar do mais antigo ao mais novo 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 6
+    + Received  + 6
+
+      Array [
+    -   2018,
+    -   2019,
+    -   2021,
+    -   2021,
+    -   2022,
+    -   2022,
+        2023,
+        2023,
+    +   2022,
+    +   2022,
+    +   2021,
+    +   2021,
+    +   2019,
+    +   2018,
+      ]
+
+      57 |     await expect(page.getByTestId('sort-year')).toHaveText('Ano ↑');
+      58 |     const list = await years();
+    > 59 |     expect(list).toEqual([...list].sort((a, b) => a - b));
+         |                  ^
+      60 |   });
+      61 |
+      62 |   test('"Ano ↓" ordena do mais novo ao mais antigo', async ({ page }) => {
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\catalog-favorites.spec.ts:59:18
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--ae26d-do-mais-antigo-ao-mais-novo-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-catalog-favorites-E2E--ae26d-do-mais-antigo-ao-mais-novo-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--ae26d-do-mais-antigo-ao-mais-novo-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-catalog-favorites-E2E--ae26d-do-mais-antigo-ao-mais-novo-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  26) [e2e] › e2e\catalog-favorites.spec.ts:74:3 › E2E · Favoritos (contador) › [BUG-13] contador deve decrementar ao desfavoritar pelo catálogo 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('favorites-count')
+    Expected: "1"
+    Received: "2"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('favorites-count') with timeout 5000ms
+      - waiting for getByTestId('favorites-count')
+        14 × locator resolved to <span class="badge" id="favorites-count" data-testid="favorites-count">2</span>
+           - unexpected value "2"
+
+
+      79 |     await cards.nth(0).getByTestId('favorite-btn').click(); // desfavorita
+      80 |     await expect(cards.nth(0).getByTestId('favorite-btn')).toHaveText('☆');
+    > 81 |     await expect(page.getByTestId('favorites-count')).toHaveText('1');
+         |                                                       ^
+      82 |   });
+      83 |
+      84 |   // BUG-13 (variante tela de favoritos)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\catalog-favorites.spec.ts:81:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--0b612--desfavoritar-pelo-catálogo-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-catalog-favorites-E2E--0b612--desfavoritar-pelo-catálogo-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--0b612--desfavoritar-pelo-catálogo-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-catalog-favorites-E2E--0b612--desfavoritar-pelo-catálogo-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27) [e2e] › e2e\catalog-favorites.spec.ts:85:3 › E2E · Favoritos (contador) › [BUG-13] contador deve decrementar ao remover pela tela de Favoritos 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('favorites-count')
+    Expected: "0"
+    Received: "1"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('favorites-count') with timeout 5000ms
+      - waiting for getByTestId('favorites-count')
+        14 × locator resolved to <span class="badge" id="favorites-count" data-testid="favorites-count">1</span>
+           - unexpected value "1"
+
+
+      89 |     await page.getByTestId('favorites-grid').getByTestId('favorite-btn').click();
+      90 |     await expect(page.getByTestId('favorites-empty')).toBeVisible();
+    > 91 |     await expect(page.getByTestId('favorites-count')).toHaveText('0');
+         |                                                       ^
+      92 |   });
+      93 | });
+      94 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\catalog-favorites.spec.ts:91:55
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--41a91-over-pela-tela-de-Favoritos-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-catalog-favorites-E2E--41a91-over-pela-tela-de-Favoritos-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--41a91-over-pela-tela-de-Favoritos-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-catalog-favorites-E2E--41a91-over-pela-tela-de-Favoritos-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  28) [e2e] › e2e\catalog-favorites.spec.ts:97:3 › E2E · Detalhe do manual (dados técnicos) › [BUG-03] capacidade do tanque do Onix deve exibir 44 L 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('spec-fuel-tank')
+    Expected: "44 L"
+    Received: "4,4 L"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('spec-fuel-tank') with timeout 5000ms
+      - waiting for getByTestId('spec-fuel-tank')
+        14 × locator resolved to <span class="value" data-testid="spec-fuel-tank">4,4 L</span>
+           - unexpected value "4,4 L"
+
+
+       98 |     await loginOk(page);
+       99 |     await openManual(page, 'Chevrolet Onix');
+    > 100 |     await expect(page.getByTestId('spec-fuel-tank')).toHaveText('44 L');
+          |                                                      ^
+      101 |   });
+      102 |
+      103 |   // BUG-17 (visível na tela)
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\catalog-favorites.spec.ts:100:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--765f7-ue-do-Onix-deve-exibir-44-L-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-catalog-favorites-E2E--765f7-ue-do-Onix-deve-exibir-44-L-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--765f7-ue-do-Onix-deve-exibir-44-L-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-catalog-favorites-E2E--765f7-ue-do-Onix-deve-exibir-44-L-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  29) [e2e] › e2e\catalog-favorites.spec.ts:104:3 › E2E · Detalhe do manual (dados técnicos) › [BUG-17] torque da vela do Onix deve ser plausível (≈25 Nm) 
+
+    Error: expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 40
+    Received:    200
+
+      107 |     const nm = parseInt((await page.getByTestId('spec-spark-torque').textContent()) ?? '0', 10);
+      108 |     expect(nm).toBeGreaterThanOrEqual(15);
+    > 109 |     expect(nm).toBeLessThanOrEqual(40);
+          |                ^
+      110 |   });
+      111 | });
+      112 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\catalog-favorites.spec.ts:109:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--40c39--deve-ser-plausível-≈25-Nm--e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-catalog-favorites-E2E--40c39--deve-ser-plausível-≈25-Nm--e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-catalog-favorites-E2E--40c39--deve-ser-plausível-≈25-Nm--e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-catalog-favorites-E2E--40c39--deve-ser-plausível-≈25-Nm--e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  30) [e2e] › e2e\revisions.spec.ts:86:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-07][RN02] data futura deve ser rejeitada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('revision-error')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('revision-error') with timeout 5000ms
+      - waiting for getByTestId('revision-error')
+        14 × locator resolved to <div hidden="" role="alert" id="revision-error" class="revision-error" data-testid="revision-error"></div>
+           - unexpected value "hidden"
+
+
+      87 |     await fillRevision(page, { mileage: '100', date: isoDate(5), type: 'preventiva' });
+      88 |     await page.getByTestId('complete-review').click();
+    > 89 |     await expect(page.getByTestId('revision-error')).toBeVisible();
+         |                                                      ^
+      90 |     await expect(page.getByTestId('revision-item')).toHaveCount(0);
+      91 |   });
+      92 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\revisions.spec.ts:89:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-163e8-a-futura-deve-ser-rejeitada-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-163e8-a-futura-deve-ser-rejeitada-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-163e8-a-futura-deve-ser-rejeitada-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-163e8-a-futura-deve-ser-rejeitada-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  31) [e2e] › e2e\revisions.spec.ts:94:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-06][RN01] quilometragem negativa deve ser rejeitada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('revision-error')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('revision-error') with timeout 5000ms
+      - waiting for getByTestId('revision-error')
+        14 × locator resolved to <div hidden="" role="alert" id="revision-error" class="revision-error" data-testid="revision-error"></div>
+           - unexpected value "hidden"
+
+
+       95 |     await fillRevision(page, { mileage: '-1', date: isoDate(-1), type: 'preventiva' });
+       96 |     await page.getByTestId('complete-review').click();
+    >  97 |     await expect(page.getByTestId('revision-error')).toBeVisible();
+          |                                                      ^
+       98 |     await expect(page.getByTestId('revision-item')).toHaveCount(0);
+       99 |   });
+      100 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\revisions.spec.ts:97:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-b3601-negativa-deve-ser-rejeitada-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-b3601-negativa-deve-ser-rejeitada-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-b3601-negativa-deve-ser-rejeitada-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-b3601-negativa-deve-ser-rejeitada-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  32) [e2e] › e2e\revisions.spec.ts:102:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-08][RN04] troca de óleo sem tipo/quantidade deve ser rejeitada 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('revision-error')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('revision-error') with timeout 5000ms
+      - waiting for getByTestId('revision-error')
+        14 × locator resolved to <div hidden="" role="alert" id="revision-error" class="revision-error" data-testid="revision-error"></div>
+           - unexpected value "hidden"
+
+
+      104 |     await page.getByTestId('revision-oil-changed').check();
+      105 |     await page.getByTestId('complete-review').click();
+    > 106 |     await expect(page.getByTestId('revision-error')).toBeVisible();
+          |                                                      ^
+      107 |     await expect(page.getByTestId('revision-item')).toHaveCount(0);
+      108 |   });
+      109 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\revisions.spec.ts:106:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-f2cd2-antidade-deve-ser-rejeitada-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-f2cd2-antidade-deve-ser-rejeitada-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-f2cd2-antidade-deve-ser-rejeitada-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-f2cd2-antidade-deve-ser-rejeitada-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  33) [e2e] › e2e\revisions.spec.ts:111:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-09][RN05] observações com 301 caracteres devem gerar erro, sem truncar 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByTestId('revision-error')
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('revision-error') with timeout 5000ms
+      - waiting for getByTestId('revision-error')
+        14 × locator resolved to <div hidden="" role="alert" id="revision-error" class="revision-error" data-testid="revision-error"></div>
+           - unexpected value "hidden"
+
+
+      112 |     await fillRevision(page, { mileage: '100', date: isoDate(-1), type: 'preventiva', notes: 'n'.repeat(301) });
+      113 |     await page.getByTestId('complete-review').click();
+    > 114 |     await expect(page.getByTestId('revision-error')).toBeVisible();
+          |                                                      ^
+      115 |   });
+      116 |
+      117 |   // BUG-04
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\revisions.spec.ts:114:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-ea965-evem-gerar-erro-sem-truncar-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-ea965-evem-gerar-erro-sem-truncar-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-ea965-evem-gerar-erro-sem-truncar-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-ea965-evem-gerar-erro-sem-truncar-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  34) [e2e] › e2e\revisions.spec.ts:118:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-04][RN06] revisão concluída não pode ser editada pela UI 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('revision-item').first()
+    Timeout: 5000ms
+    - Expected substring  -  1
+    + Received string     + 14
+
+    - 111 km
+    +
+    +       
+    +         
+    +           Preventiva
+    +           01/12/2026 · 222 km
+    +         
+    +         
+    +           Concluída
+    +         
+    +       
+    +       
+    +       
+    +       Editar
+    +     
+
+    Call log:
+      - Expect "toContainText" getByTestId('revision-item').first() with timeout 5000ms
+      - waiting for getByTestId('revision-item').first()
+        14 × locator resolved to <article class="revision-item" data-revision-id="287" data-testid="revision-item">…</article>
+           - unexpected value "
+          
+            
+              Preventiva
+              01/12/2026 · 222 km
+            
+            
+              Concluída
+            
+          
+          
+          
+          Editar
+        "
+
+
+      125 |     await page.getByTestId('complete-review').click();
+      126 |
+    > 127 |     await expect(page.getByTestId('revision-item').first()).toContainText('111 km');
+          |                                                             ^
+      128 |   });
+      129 |
+      130 |   // BUG-05
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\revisions.spec.ts:127:61
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-db874-ão-pode-ser-editada-pela-UI-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-db874-ão-pode-ser-editada-pela-UI-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-db874-ão-pode-ser-editada-pela-UI-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-db874-ão-pode-ser-editada-pela-UI-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  35) [e2e] › e2e\revisions.spec.ts:131:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-05][RN06] revisão concluída não pode voltar para rascunho pela UI 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('revision-item').first().getByTestId('revision-status')
+    Timeout: 5000ms
+    - Expected substring  - 1
+    + Received string     + 3
+
+    - Concluída
+    +
+    +           Rascunho
+    +         
+
+    Call log:
+      - Expect "toContainText" getByTestId('revision-item').first().getByTestId('revision-status') with timeout 5000ms
+      - waiting for getByTestId('revision-item').first().getByTestId('revision-status')
+        14 × locator resolved to <span class="revision-status draft" data-testid="revision-status">↵          Rascunho↵        </span>
+           - unexpected value "
+              Rascunho
+            "
+
+
+      137 |     await page.getByTestId('save-draft').click();
+      138 |
+    > 139 |     await expect(page.getByTestId('revision-item').first().getByTestId('revision-status')).toContainText('Concluída');
+          |                                                                                            ^
+      140 |   });
+      141 | });
+      142 |
+        at D:\barbaraProjects\drive-download-20261202T123012Z-1-001\tests\e2e\revisions.spec.ts:139:92
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-4dcaa-oltar-para-rascunho-pela-UI-e2e\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-4dcaa-oltar-para-rascunho-pela-UI-e2e\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-4dcaa-oltar-para-rascunho-pela-UI-e2e\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\evidencias\test-results\e2e-revisions-E2E-·-Revisõ-4dcaa-oltar-para-rascunho-pela-UI-e2e\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  35 failed
+    [api] › api\auth.api.spec.ts:25:3 › API · Autenticação › [BUG-01] senha errada deve retornar 401 
+    [api] › api\auth.api.spec.ts:33:3 › API · Autenticação › [BUG-02] endpoint de dados deve exigir autenticação (sem token → 401) 
+    [api] › api\favorites.api.spec.ts:35:3 › API · Favoritos › [BUG-14] favoritar o mesmo veículo 2x não deve duplicar 
+    [api] › api\favorites.api.spec.ts:44:3 › API · Favoritos › [BUG-15] vehicleId inexistente deve ser rejeitado (4xx) 
+    [api] › api\favorites.api.spec.ts:50:3 › API · Favoritos › [BUG-15] body sem vehicleId deve ser rejeitado (4xx) 
+    [api] › api\revisions.api.spec.ts:66:3 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › [BUG-06] rejeita abaixo do mínimo: -1 
+    [api] › api\revisions.api.spec.ts:69:3 › RN01 · Quilometragem (inteiro 0–999999, obrigatória) › [BUG-06] rejeita acima do máximo: 1000000 
+    [api] › api\revisions.api.spec.ts:87:3 › RN02 · Data (obrigatória, nunca no futuro) › [BUG-07] rejeita amanhã (limite superior) 
+    [api] › api\revisions.api.spec.ts:90:3 › RN02 · Data (obrigatória, nunca no futuro) › [BUG-07] rejeita data muito distante: 9999-01-01 
+    [api] › api\revisions.api.spec.ts:125:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true sem tipo nem quantidade deve ser rejeitado 
+    [api] › api\revisions.api.spec.ts:128:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true com quantidade mas sem tipo deve ser rejeitado 
+    [api] › api\revisions.api.spec.ts:131:3 › RN04 · Troca de óleo (tipo e quantidade >0 e ≤10 L) › [BUG-08] oilChanged=true com tipo mas sem quantidade deve ser rejeitado 
+    [api] › api\revisions.api.spec.ts:145:3 › RN05 · Observações (opcional, máx. 300, sem truncamento silencioso) › [BUG-09] 301 caracteres deve gerar validação (400), não truncar 
+    [api] › api\revisions.api.spec.ts:200:3 › RN06 · Estados e histórico › [BUG-04] revisão concluída não pode ser editada (PUT → 4xx) 
+    [api] › api\revisions.api.spec.ts:209:3 › RN06 · Estados e histórico › [BUG-05] revisão concluída não pode voltar para rascunho 
+    [api] › api\vehicles.api.spec.ts:28:3 › API · Veículos › [BUG-20] detalhe de veículo inexistente deve retornar 404 (não 200 com {}) 
+    [api] › api\vehicles.api.spec.ts:39:3 › API · Veículos › [BUG-10] paginação: page=1&limit=3 deve retornar ids 1,2,3 
+    [api] › api\vehicles.api.spec.ts:44:3 › API · Veículos › [BUG-10] paginação: page=2&limit=3 deve retornar ids 4,5,6 
+    [api] › api\vehicles.api.spec.ts:50:3 › API · Veículos › [BUG-17] torque da vela do Onix deve ser plausível (~25 Nm, doc da API) 
+    [api] › api\vehicles.api.spec.ts:57:3 › API · Veículos › [BUG-18] rota /api inexistente deve retornar 404 
+    [api] › api\vehicles.api.spec.ts:62:3 › API · Veículos › [BUG-19] GET /api/login (método incorreto) não deve retornar 200 
+    [e2e] › e2e\auth.spec.ts:31:3 › E2E · Login › [BUG-01][negativo] senha errada deve exibir erro e não entrar 
+    [e2e] › e2e\catalog-favorites.spec.ts:40:3 › E2E · Catálogo (busca e ordenação) › [BUG-16][negativo] busca sem resultado deve exibir "Nenhum veículo encontrado" 
+    [e2e] › e2e\catalog-favorites.spec.ts:46:3 › E2E · Catálogo (busca e ordenação) › [BUG-11] busca deve ignorar maiúsculas/minúsculas ("onix" acha "Onix") 
+    [e2e] › e2e\catalog-favorites.spec.ts:52:3 › E2E · Catálogo (busca e ordenação) › [BUG-12] "Ano ↑" deve ordenar do mais antigo ao mais novo 
+    [e2e] › e2e\catalog-favorites.spec.ts:74:3 › E2E · Favoritos (contador) › [BUG-13] contador deve decrementar ao desfavoritar pelo catálogo 
+    [e2e] › e2e\catalog-favorites.spec.ts:85:3 › E2E · Favoritos (contador) › [BUG-13] contador deve decrementar ao remover pela tela de Favoritos 
+    [e2e] › e2e\catalog-favorites.spec.ts:97:3 › E2E · Detalhe do manual (dados técnicos) › [BUG-03] capacidade do tanque do Onix deve exibir 44 L 
+    [e2e] › e2e\catalog-favorites.spec.ts:104:3 › E2E · Detalhe do manual (dados técnicos) › [BUG-17] torque da vela do Onix deve ser plausível (≈25 Nm) 
+    [e2e] › e2e\revisions.spec.ts:86:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-07][RN02] data futura deve ser rejeitada 
+    [e2e] › e2e\revisions.spec.ts:94:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-06][RN01] quilometragem negativa deve ser rejeitada 
+    [e2e] › e2e\revisions.spec.ts:102:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-08][RN04] troca de óleo sem tipo/quantidade deve ser rejeitada 
+    [e2e] › e2e\revisions.spec.ts:111:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-09][RN05] observações com 301 caracteres devem gerar erro, sem truncar 
+    [e2e] › e2e\revisions.spec.ts:118:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-04][RN06] revisão concluída não pode ser editada pela UI 
+    [e2e] › e2e\revisions.spec.ts:131:3 › E2E · Revisões (RN01–RN06 pela UI) › [BUG-05][RN06] revisão concluída não pode voltar para rascunho pela UI 
+  69 passed (1.9m)

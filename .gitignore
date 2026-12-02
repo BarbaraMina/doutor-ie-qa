@@ -1,0 +1,22 @@
+# Dependências e binários
+node_modules/
+tests/node_modules/
+*.exe
+
+# Saídas temporárias do Playwright (os traces já estão no relatório HTML)
+evidencias/test-results/
+tests/test-results/
+
+# Enunciado do desafio (material do avaliador, não redistribuir)
+Teste-Tecnico-QA-Doutor-IE.pdf
+
+# Material interno — fica fora do repositório (../qa-interno/)
+PLANO-QA-DOUTOR-IE.md
+DOCUMENTACAO-TECNICA.md
+resumo.md
+resumo.json
+qa-interno/
+*.rascunho.md
+rascunho*/
+prompts/
+notas/
